@@ -11,6 +11,9 @@ import ContactDetails from './components/contacts/ContactDetails';
 import Toast from './components/ui/Toast';
 import ContactsPage from './pages/ContactsPage';
 import FollowUpsPage from './pages/FollowUpsPage';
+import WelcomePage from './pages/WelcomePage';
+import SettingsPage from './pages/SettingsPage';
+
 
 function KonnectShell() {
   const {
@@ -29,6 +32,7 @@ function KonnectShell() {
   const { toast, showToast, dismissToast } = useToast();
 
   // activeTab tracks the top-level section ("contacts" | "followups").
+  const [showWelcome, setShowWelcome] = useState(true);
   const [activeTab, setActiveTab] = useState('contacts');
   // view tracks the active screen ("list" | "add" | "details" | "edit").
   const [view, setView] = useState('list');
@@ -141,8 +145,12 @@ function KonnectShell() {
         />
       );
     }
+     if (activeTab === 'settings') {
+      return <SettingsPage />;
+       }
 
     if (activeTab === 'followups') {
+      
       return (
         <FollowUpsPage
           onSelectContact={handleOpenDetails}
@@ -161,7 +169,11 @@ function KonnectShell() {
     );
   };
 
-  return (
+  if (showWelcome) {
+  return <WelcomePage />;
+}
+
+return (
     <div className="min-h-dvh bg-slate-50 text-slate-900">
       <Sidebar
         activeTab={activeTab}
